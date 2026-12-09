@@ -1,0 +1,77 @@
+%% 4.1
+close all;
+clear all;
+%% a
+% Magnitude and Phase response of simple bandpass filter of length 40.
+L1 = 40;
+wc = 0.4*pi;
+n1 = 0:L1-1;
+h1 = 2/L1*cos(wc*n1);
+w = linspace(-pi,pi,2000);
+H1 = h1*exp(-1i*w.*n1');
+figure(1);
+plot(w/(2*pi),abs(H1));
+hold on;
+title('Magnitude Response of 40 Tap Filter');
+xlabel('Normalized Frequency (cycle/sample)');
+ylabel('Amplitude');
+hold off;
+figure(2);
+plot(w/(2*pi),angle(H1)*180/pi);
+hold on;
+title('Phase Response of 40 Tap Filter');
+xlabel('Normalized Frequency (cycle/sample)');
+ylabel('Phase (Degree)');
+hold off;
+%% b
+% Passband width is 0.0295*pi.
+% Magnitude response plot of 40 length simple bandpass with bandwidth
+% measurement.
+mag = abs(H1);
+pos_w = w(w >= 0);
+pos_mag = mag(w >= 0);
+half_mag = 0.5*max(pos_mag);
+bandwidth = find(pos_mag >= half_mag);
+w1 = pos_w(bandwidth(1));   
+w2 = pos_w(bandwidth(end));  
+bw = w2 - w1;  
+figure(3);
+plot(w/(2*pi),mag);
+hold on;
+title(sprintf('Magnitude response, L = %d, BW = %.4f\\pi', L1, bw/(2*pi)));
+xlabel('Normalized Frequency (cycle/sample)');
+ylabel('Amplitude');
+plot(pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),'r');
+plot(-pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),'r')
+xline([w1, w2,-w1,-w2]/(2*pi),'k--');
+yline(half_mag,'k--')
+hold off
+%% c
+% The length of the filter L appears to be inversely proportional to the
+% width of the passband, so doubling the length halves the bandwidth.
+% Simple passband magnitude response at length 20,80 with passband measurements. 
+L_array = [20,80];
+for L = L_array
+    n = 0:L-1;
+    h = 2/L*cos(wc*n);
+    H = h*exp(-1i*w.*n');
+    figure;
+    mag = abs(H);
+    pos_w = w(w >= 0);
+    pos_mag = mag(w >= 0);
+    half_mag = 0.5*max(pos_mag);
+    bandwidth = find(pos_mag >= half_mag);
+    w1 = pos_w(bandwidth(1));   
+    w2 = pos_w(bandwidth(end));  
+    bw = w2 - w1;  
+    plot(w/(2*pi),mag);
+    hold on;
+    title(sprintf('Magnitude response, L = %d, BW = %.4f\\pi', L, bw/(2*pi)));
+    xlabel('Normalized Frequency (cycle/sample)');
+    ylabel('Amplitude');
+    plot(pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),'r');
+    plot(-pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),'r')
+    xline([w1, w2,-w1,-w2]/(2*pi),'k--');
+    yline(half_mag,'k--')
+    hold off
+end
