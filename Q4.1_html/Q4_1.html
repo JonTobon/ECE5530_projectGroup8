@@ -1,0 +1,264 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>Q4_1</title>
+<meta name="generator" content="MATLAB 26.2">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-12-09">
+<meta name="DC.source" content="Q4_1.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">4.1</a>
+</li>
+<li>
+<a href="#2">a</a>
+</li>
+<li>
+<a href="#3">b</a>
+</li>
+<li>
+<a href="#4">c</a>
+</li>
+</ul>
+</div>
+<h2 id="1">4.1</h2>
+<pre class="codeinput">close <span class="string">all</span>;
+clear <span class="string">all</span>;
+</pre>
+<h2 id="2">a</h2>
+<p>Magnitude and Phase response of simple bandpass filter of length 40.</p>
+<pre class="codeinput">L1 = 40;
+wc = 0.4*pi;
+n1 = 0:L1-1;
+h1 = 2/L1*cos(wc*n1);
+w = linspace(-pi,pi,2000);
+H1 = h1*exp(-1i*w.*n1');
+figure(1);
+plot(w/(2*pi),abs(H1));
+hold <span class="string">on</span>;
+title(<span class="string">'Magnitude Response of 40 Tap Filter'</span>);
+xlabel(<span class="string">'Normalized Frequency (cycle/sample)'</span>);
+ylabel(<span class="string">'Amplitude'</span>);
+hold <span class="string">off</span>;
+figure(2);
+plot(w/(2*pi),angle(H1)*180/pi);
+hold <span class="string">on</span>;
+title(<span class="string">'Phase Response of 40 Tap Filter'</span>);
+xlabel(<span class="string">'Normalized Frequency (cycle/sample)'</span>);
+ylabel(<span class="string">'Phase (Degree)'</span>);
+hold <span class="string">off</span>;
+</pre>
+<img vspace="5" hspace="5" src="Q4_1_01.png" alt=""> <img vspace="5" hspace="5" src="Q4_1_02.png" alt=""> <h2 id="3">b</h2>
+<p>Passband width is 0.0295*pi. Magnitude response plot of 40 length simple bandpass with bandwidth measurement.</p>
+<pre class="codeinput">mag = abs(H1);
+pos_w = w(w &gt;= 0);
+pos_mag = mag(w &gt;= 0);
+half_mag = 0.5*max(pos_mag);
+bandwidth = find(pos_mag &gt;= half_mag);
+w1 = pos_w(bandwidth(1));
+w2 = pos_w(bandwidth(end));
+bw = w2 - w1;
+figure(3);
+plot(w/(2*pi),mag);
+hold <span class="string">on</span>;
+title(sprintf(<span class="string">'Magnitude response, L = %d, BW = %.4f\\pi'</span>, L1, bw/(2*pi)));
+xlabel(<span class="string">'Normalized Frequency (cycle/sample)'</span>);
+ylabel(<span class="string">'Amplitude'</span>);
+plot(pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),<span class="string">'r'</span>);
+plot(-pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),<span class="string">'r'</span>)
+xline([w1, w2,-w1,-w2]/(2*pi),<span class="string">'k--'</span>);
+yline(half_mag,<span class="string">'k--'</span>)
+hold <span class="string">off</span>
+</pre>
+<img vspace="5" hspace="5" src="Q4_1_03.png" alt=""> <h2 id="4">c</h2>
+<p>The length of the filter L appears to be inversely proportional to the width of the passband, so doubling the length halves the bandwidth.</p>
+<pre class="codeinput">
+<span class="comment">% Simple passband magnitude response at length 20,80 with passband measurements.</span>
+L_array = [20,80];
+<span class="keyword">for</span> L = L_array
+    n = 0:L-1;
+    h = 2/L*cos(wc*n);
+    H = h*exp(-1i*w.*n');
+    figure;
+    mag = abs(H);
+    pos_w = w(w &gt;= 0);
+    pos_mag = mag(w &gt;= 0);
+    half_mag = 0.5*max(pos_mag);
+    bandwidth = find(pos_mag &gt;= half_mag);
+    w1 = pos_w(bandwidth(1));
+    w2 = pos_w(bandwidth(end));
+    bw = w2 - w1;
+    plot(w/(2*pi),mag);
+    hold <span class="string">on</span>;
+    title(sprintf(<span class="string">'Magnitude response, L = %d, BW = %.4f\\pi'</span>, L, bw/(2*pi)));
+    xlabel(<span class="string">'Normalized Frequency (cycle/sample)'</span>);
+    ylabel(<span class="string">'Amplitude'</span>);
+    plot(pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),<span class="string">'r'</span>);
+    plot(-pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),<span class="string">'r'</span>)
+    xline([w1, w2,-w1,-w2]/(2*pi),<span class="string">'k--'</span>);
+    yline(half_mag,<span class="string">'k--'</span>)
+    hold <span class="string">off</span>
+<span class="keyword">end</span>
+</pre>
+<img vspace="5" hspace="5" src="Q4_1_04.png" alt=""> <img vspace="5" hspace="5" src="Q4_1_05.png" alt=""> <p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2026b</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% 4.1
+close all;
+clear all;
+%% a
+% Magnitude and Phase response of simple bandpass filter of length 40.
+L1 = 40;
+wc = 0.4*pi;
+n1 = 0:L1-1;
+h1 = 2/L1*cos(wc*n1);
+w = linspace(-pi,pi,2000);
+H1 = h1*exp(-1i*w.*n1');
+figure(1);
+plot(w/(2*pi),abs(H1));
+hold on;
+title('Magnitude Response of 40 Tap Filter');
+xlabel('Normalized Frequency (cycle/sample)');
+ylabel('Amplitude');
+hold off;
+figure(2);
+plot(w/(2*pi),angle(H1)*180/pi);
+hold on;
+title('Phase Response of 40 Tap Filter');
+xlabel('Normalized Frequency (cycle/sample)');
+ylabel('Phase (Degree)');
+hold off;
+%% b
+% Passband width is 0.0295*pi.
+% Magnitude response plot of 40 length simple bandpass with bandwidth
+% measurement.
+mag = abs(H1);
+pos_w = w(w >= 0);
+pos_mag = mag(w >= 0);
+half_mag = 0.5*max(pos_mag);
+bandwidth = find(pos_mag >= half_mag);
+w1 = pos_w(bandwidth(1));   
+w2 = pos_w(bandwidth(end));  
+bw = w2 - w1;  
+figure(3);
+plot(w/(2*pi),mag);
+hold on;
+title(sprintf('Magnitude response, L = %d, BW = %.4f\\pi', L1, bw/(2*pi)));
+xlabel('Normalized Frequency (cycle/sample)');
+ylabel('Amplitude');
+plot(pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),'r');
+plot(-pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),'r')
+xline([w1, w2,-w1,-w2]/(2*pi),'kREPLACE_WITH_DASH_DASH');
+yline(half_mag,'kREPLACE_WITH_DASH_DASH')
+hold off
+%% c
+% The length of the filter L appears to be inversely proportional to the
+% width of the passband, so doubling the length halves the bandwidth.
+
+% Simple passband magnitude response at length 20,80 with passband measurements. 
+L_array = [20,80];
+for L = L_array
+    n = 0:L-1;
+    h = 2/L*cos(wc*n);
+    H = h*exp(-1i*w.*n');
+    figure;
+    mag = abs(H);
+    pos_w = w(w >= 0);
+    pos_mag = mag(w >= 0);
+    half_mag = 0.5*max(pos_mag);
+    bandwidth = find(pos_mag >= half_mag);
+    w1 = pos_w(bandwidth(1));   
+    w2 = pos_w(bandwidth(end));  
+    bw = w2 - w1;  
+    plot(w/(2*pi),mag);
+    hold on;
+    title(sprintf('Magnitude response, L = %d, BW = %.4f\\pi', L, bw/(2*pi)));
+    xlabel('Normalized Frequency (cycle/sample)');
+    ylabel('Amplitude');
+    plot(pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),'r');
+    plot(-pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),'r')
+    xline([w1, w2,-w1,-w2]/(2*pi),'kREPLACE_WITH_DASH_DASH');
+    yline(half_mag,'kREPLACE_WITH_DASH_DASH')
+    hold off
+end
+##### SOURCE END #####
+-->
+</body>
+</html>
