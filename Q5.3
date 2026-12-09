@@ -1,0 +1,225 @@
+%% 5.3(a)
+
+clear;
+clc;
+close all;
+
+% Sampling frequency given
+fs = 8000;
+
+% Time vector from 0 to 0.85 seconds
+t = 0:1/fs:0.85-1/fs;
+
+% create empty signal with zeros
+xx = zeros(size(t));
+
+% First region 220 Hz from 0 to 0.25 seconds with given function
+indx1 = (t >= 0) & (t < 0.25);
+xx(indx1) = cos(2*pi*220*t(indx1));
+
+% Second region 880 Hz from 0.30 to 0.55 seconds with given function 
+indx2 = (t >= 0.30) & (t < 0.55);
+xx(indx2) = cos(2*pi*880*t(indx2));
+
+% Third region 440 Hz + 1760 Hz from 0.60 to 0.85 seconds with given
+% function, also side note that this contains both 440 hz and 1760 hz at the
+% same time (you will see on the output plot that it shows both signals at
+% similar times but still different)
+indx3 = (t >= 0.60) & (t < 0.85);
+xx(indx3) = cos(2*pi*440*t(indx3)) + cos(2*pi*1760*t(indx3));
+
+%plots
+figure;
+plot(t,xx);
+grid on;
+
+xlabel('Time (seconds)');
+ylabel('Amplitude');
+title('Piano Octave Decoding Test Signal');
+
+%% 5.3(b)
+
+keys = [16 28 40 52 64];
+
+fL = 440*2.^((keys-49)/12);
+fH = 440*2.^((keys+12-49)/12);
+
+wL = 2*pi*fL/fs;
+wH = 2*pi*fH/fs;
+
+wc = (wL+wH)/2;
+
+L = [225 113 56 28 14];
+
+h = cell(1,5);
+y = cell(1,5);
+
+w = 0:pi/10000:pi;
+
+for k = 1:5
+
+    n = 0:L(k)-1;
+
+    % Generate unscaled Hamming bandpass filter mult. by cos filter to
+    % center the freq.
+    h0 = (0.54 - 0.46*cos(2*pi*n/(L(k)-1))) .* cos(wc(k)*(n-(L(k)-1)/2));
+
+    % unscaled frequency response
+    H0 = exp(-1j*(w(:)*n))*h0(:);
+
+    % scaling constant
+    beta = 1/max(abs(H0));
+
+    % Scaleing filter coefficients
+    h{k} = beta*h0;
+
+    % Now filter the input signal
+    y{k} = conv(xx,h{k},'same');
+
+    fprintf('Octave %d filtered. L = %d, beta = %.6f\n', k+1,L(k),beta);
+
+end
+
+%% 5.3(c)
+
+% more plots
+figure;
+
+for k = 1:5
+
+    subplot(5,1,k);
+
+    plot(t,y{k});
+    grid on;
+
+    ylabel('Amplitude');
+    title(['Octave ',num2str(k+1),' Output']);
+
+end
+
+xlabel('Time (seconds)');
+sgtitle('Outputs of the Five Piano Bandpass Filters');
+
+%% 5.3(d)
+
+% Input frequencies in Hz (i added 110 on my own for my own iterest
+% to see what happens)
+test_freq = [110 220 880 440 1760];
+
+% Corresponding octave numbers, also added octive 2 as a posible outcome
+test_octave = [2 3 4 5 6];
+
+fprintf('\nFrequency Response at Input Frequencies\n');
+
+for q = 1:length(test_freq)
+
+    w0 = 2*pi*test_freq(q)/fs;
+    fprintf('\nInput Frequency: %d Hz (Octave %d)\n', test_freq(q),test_octave(q));
+
+    for k = 1:5
+
+        n = 0:L(k)-1;
+
+        % Evaluating frequency response at input frequency
+        Htone = sum(h{k}.*exp(-1j*w0*n));
+
+        mag = abs(Htone);
+        phase = angle(Htone);
+
+        fprintf('Octave %d: Magnitude = %.4f, Phase = %.4f rad\n', k+1,mag,phase);
+
+    end
+end
+% The frequency responses were evaluated at the frequencies contained in the input signal. 
+% The 220 Hz signal belongs to octave 3, the 880 Hz signal belongs to octave 5, and the 440 Hz and 1760 Hz 
+% signals belong to octaves 4 and 6, respectively. 
+% The corresponding bandpass filters should produce the strongest magnitude responses at these frequencies.
+% The phase responses show the phase shifts introduced by each FIR filter, which include the delay associated 
+% with the filter length.
+
+
+% Determining which filter has the strongest response
+fprintf('\nExpected Octave Detection:\n');
+
+for q = 1:length(test_freq)
+
+    w0 = 2*pi*test_freq(q)/fs;
+    mag_values = zeros(1,5);
+
+    for k = 1:5
+
+        n = 0:L(k)-1;
+
+        Htone = sum(h{k}.*exp(-1j*w0*n));
+        mag_values(k) = abs(Htone);
+
+    end
+
+    [~,best_filter] = max(mag_values);
+    fprintf('%d Hz Strongest response = Octave %d\n',test_freq(q),best_filter+1);
+
+end
+
+
+%% 5.3(e)
+
+fs = 8000;
+
+% Using the transient equation to calculate approximate transient durations. 
+Ttransient = (L-1)/fs;
+
+fprintf('\nTransient Durations:\n');
+
+for k = 1:5
+    fprintf('Octave %d: %.6f seconds\n',k+1,Ttransient(k));
+end
+
+% Ploting around all four signal transitions
+transition_times = [0.25 0.30 0.55 0.60];
+
+for q = 1:length(transition_times)
+
+    figure;
+
+    for k = 1:5
+
+        subplot(5,1,k);
+        plot(t,y{k});
+        grid on;
+        xlim([transition_times(q)-0.03 transition_times(q)+0.03]);
+        ylabel('Amplitude');
+        title(['Octave ',num2str(k+1)]);
+
+    end
+
+    xlabel('Time (seconds)');
+    sgtitle(['Transient Near ',num2str(transition_times(q)), ' Seconds']);
+
+end
+
+%The transient response occurs when the input signal changes and the FIR filter takes time to reach its
+% steady-state response. The approximate transient duration is
+% determined by the filter length -1 divided by the sampling frequency.
+%The transient duration is different for each filter because each filter
+% has a different number of coefficients. Longer filters have longer transient responses,
+% while shorter filters settle more quickly.Therefore, the octave 2 filter has the longest
+% transient response, while the octave 6 filter has the shortest transient response.
+
+
+%% Peak Output Measurements
+
+regions = [0.05 0.20; 0.35 0.50; 0.65 0.80];
+
+fprintf('\nPeak Output Measurements:\n');
+
+for r = 1:3
+
+    fprintf('\nTime Region %.2f to %.2f seconds\n',regions(r,1),regions(r,2));
+    idx = (t >= regions(r,1)) & (t <= regions(r,2));
+
+    for k = 1:5
+        peak_value = max(abs(y{k}(idx)));
+        fprintf('Octave %d: Peak = %.4f\n',k+1,peak_value);
+    end
+    
+end
