@@ -1,0 +1,105 @@
+%% 5.2
+% Create a hamming BPF similar to that in 4.2.
+% The length of each octaves window must vary because of bandwidth
+% Bandwidth of each octave
+B2 = f_high_octave2 - f_low_octave2;
+B3 = f_high_octave3 - f_low_octave3;
+B4 = f_high_octave4 - f_low_octave4;
+B5 = f_high_octave5 - f_low_octave5;
+B6 = f_high_octave6 - f_low_octave6;
+
+% Adjust filter length so the BPFs for different octaves overlap at 0.5
+% magnitude at the end of each octave.
+% Attempted to use L=40, then double for each octave, but the BW did not
+% span the entire window well enough (at higher octaves). 
+
+% Experimented with another means of calculating the filter length for a 
+% hamming window filter. (need to hand tune the scalar value)
+f_sampling = 8000;
+scale = 1.75;
+L2 = round(scale*f_sampling/B2);
+L3 = round(scale*f_sampling/B3);
+L4 = round(scale*f_sampling/B4);
+L5 = round(scale*f_sampling/B5);
+L6 = round(scale*f_sampling/B6);
+% Note that the filter length decreases when the bandwidth increases at
+% higher octaves. 
+
+% Pass the filter length and the center frequency of each respective octave
+% into the hammingBandPassFilter function to return the normalized impulse
+% response.
+h2 = hammingBandPassFilter(L2,fc_octave2);
+h3 = hammingBandPassFilter(L3,fc_octave3);
+h4 = hammingBandPassFilter(L4,fc_octave4);
+h5 = hammingBandPassFilter(L5,fc_octave5);
+h6 = hammingBandPassFilter(L6,fc_octave6);
+
+% Computes the DTFT for the time-domain impulse responses for the hamming 
+% window filters. This compute the frequency responses for these filters.
+% We use the DTFT as opposed to other options because it makes the most
+% sense considering the problem application (how does a sinusoid respond to 
+% a FIR filter).
+N = 4096;
+w = (0:N-1)*pi/N;
+H2 = dtft(h2,w);
+H3 = dtft(h3,w);
+H4 = dtft(h4,w);
+H5 = dtft(h5,w);
+H6 = dtft(h6,w);
+frequency = w * f_sampling / (2*pi);
+
+% Plot the frequency responses from all of the DTFTs on the same plot. With
+% all of these responses plotted on the same graph, we can see the
+% organization of the 5 band-pass filters. They all overlap at the same
+% magnitude, and there is no substantial overlap from one octave to the
+% adjacent octaves at the lower octaves, but the overlap become more
+% significant at higher octaves.
+figure(1)
+plot(frequency,abs(H2))
+xscale('linear')
+xlim([0 2000])
+hold on
+plot(frequency,abs(H3))
+hold on
+plot(frequency,abs(H4))
+hold on
+plot(frequency,abs(H5))
+hold on
+plot(frequency,abs(H6))
+hold on
+fc_all = [fc_octave2 fc_octave3 fc_octave4 fc_octave5 fc_octave6];
+xline(fc_all,'k--',{'Octave 2','Octave 3','Octave 4','Octave 5','Octave 6'});
+yline(0.5,'k--');
+xlabel('Frequency (Hz)')
+ylabel('Normalized Amplitude')
+title('Frequency response of bandpass filters')
+
+% The transitional region where two octaves overlap is relatively narrow in
+% terms of bandwidth, and may lead to some disturbances in the signal
+% due to the presence of the other filter's (adjacent) fading magnitude
+% response.
+
+% This may present some issues when identifying the precise frequency/note
+% close to the ends of each octave. When determining the note, we need to
+% analyze signal power and be selective about the power coming in as the
+% respective filters contributes 0.5 magnitude at each transition point.
+% Once the frequencies pass this transition point, the magnitude responses
+% of the other filters drops to negligible values.
+
+function H = hammingBandPassFilter(L,fc_octave)
+n = 0:(L-1);
+f_sampling = 8000;
+wc = 2*pi*fc_octave/f_sampling;
+h = (0.54 - 0.46*cos(2*pi*n/(L-1))) .* cos(wc*(n - (L-1)/2));
+w = (0:4095)*pi/4096;
+H  = h / max(abs(dtft(h,w)));
+end
+
+function H = dtft(h, w)
+H = zeros(length(w),1);
+for k = 1:length(w)
+    for n = 0:length(h)-1
+        H(k) = H(k) + h(n+1)*exp(-1j*w(k)*n);
+    end
+end
+end
