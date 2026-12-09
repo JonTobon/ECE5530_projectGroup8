@@ -1,0 +1,261 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>Q4_2</title>
+<meta name="generator" content="MATLAB 26.2">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2026-12-09">
+<meta name="DC.source" content="Q4_2.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">4.2</a>
+</li>
+<li>
+<a href="#2">a</a>
+</li>
+<li>
+<a href="#3">b</a>
+</li>
+<li>
+<a href="#4">c</a>
+</li>
+<li>
+<a href="#5">d</a>
+</li>
+</ul>
+</div>
+<h2 id="1">4.2</h2>
+<pre class="codeinput">close <span class="string">all</span>;
+clear <span class="string">all</span>;
+</pre>
+<h2 id="2">a</h2>
+<p>Magnitude and Phase response of 41 length Hamming filter.</p>
+<pre class="codeinput">L = 41;
+wc = 0.25*pi;
+n = 0:L-1;
+h = (0.54-0.46*cos(2*pi*n/(L-1))).*cos(wc*(n-(L-1)/2));
+w = linspace(-pi, pi, 2000);
+H = h*exp(-1i*w.*n');
+figure(6);
+plot(w/(2*pi),abs(H));
+hold <span class="string">on</span>;
+title(<span class="string">'Magnitude Response of 41 Tap Hamming Filter'</span>);
+xlabel(<span class="string">'Normalized Frequency (cycle/sample)'</span>);
+ylabel(<span class="string">'Amplitude'</span>);
+hold <span class="string">off</span>;
+figure(7);
+plot(w/(2*pi),angle(H)*180/pi);
+hold <span class="string">on</span>;
+title(<span class="string">'Phase Response of 41 Tap Hamming Filter'</span>);
+xlabel(<span class="string">'Normalized Frequency (cycle/sample)'</span>);
+ylabel(<span class="string">'Phase (Degree)'</span>);
+hold <span class="string">off</span>;
+<span class="comment">% Table of measurements for the 41 length Hamming Filter at select frequencies.</span>
+w_int = [0,0.1,0.25,0.4,0.5,0.75]*pi;
+H_int = freqz(h,1,w_int);
+T = table(w_int(:),abs(H_int(:)),angle(H_int(:)),<span class="keyword">...</span>
+    <span class="string">'VariableNames'</span>,{<span class="string">'Omega'</span>,<span class="string">'Magnitude'</span>,<span class="string">'Phase'</span>});
+disp(T)
+</pre>
+<pre class="codeoutput">     Omega     Magnitude     Phase 
+    _______    _________    _______
+
+          0       0.08       3.1416
+    0.31416       0.08      -3.1416
+     0.7854      10.88       3.1416
+     1.2566       0.08      -3.1416
+     1.5708       0.08      -3.1416
+     2.3562       0.08      -3.1416
+
+</pre>
+<img vspace="5" hspace="5" src="Q4_2_01.png" alt=""> <img vspace="5" hspace="5" src="Q4_2_02.png" alt=""> <h2 id="3">b</h2>
+<p>There appears to be inverse proportionality of L to the width of the hamming passband as well, where doubling length halves bandwidth. Hamming filter magnitude plots for L = 21,41,81 with passband measurement centered about 0.25*pi.</p>
+<pre class="codeinput">L_array = [21,41,81];
+<span class="keyword">for</span> L = L_array
+    n = 0:L-1;
+    h = (0.54-0.46*cos(2*pi*n/(L-1))).*cos(wc*(n-(L-1)/2));
+    H = h*exp(-1i*w.*n');
+    figure;
+    mag = abs(H);
+    pos_w = w(w &gt;= 0);
+    pos_mag = mag(w &gt;= 0);
+    half_mag = 0.5*max(pos_mag);
+    bandwidth = find(pos_mag &gt;= half_mag);
+    w1 = pos_w(bandwidth(1));
+    w2 = pos_w(bandwidth(end));
+    bw = w2 - w1;
+    plot(w/(2*pi),mag);
+    hold <span class="string">on</span>;
+    title(sprintf(<span class="string">'Magnitude response, L = %d, BW = %.4f\\pi'</span>, L, bw/(2*pi)));
+    xlabel(<span class="string">'Normalized Frequency (cycle/sample)'</span>);
+    ylabel(<span class="string">'Amplitude'</span>);
+    plot(pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),<span class="string">'r'</span>);
+    plot(-pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),<span class="string">'r'</span>)
+    xline([w1, w2,-w1,-w2]/(2*pi),<span class="string">'k--'</span>);
+    yline(half_mag,<span class="string">'k--'</span>)
+    hold <span class="string">off</span>
+<span class="keyword">end</span>
+</pre>
+<img vspace="5" hspace="5" src="Q4_2_03.png" alt=""> <img vspace="5" hspace="5" src="Q4_2_04.png" alt=""> <img vspace="5" hspace="5" src="Q4_2_05.png" alt=""> <h2 id="4">c</h2>
+<p>Given the signal x[n] = 2 + 2cos(0.1*pi*n+pi/3) + cos(0.25*pi*n-pi/3), convolution imparts a magnitude and phase change on the signal at the corresponding frequency of the input. Thus by filtering the x[n] through h[n] we get y[n] =H(0)*2+|H(0.1*pi)|*2cos(0.1*pi*n+pi/3+phase(H(0.1*pi))) +|H(0.25*pi)|*cos(0.25*pi*n-pi/3+phase(H(0.25*pi))). This gives y[n] = 0.08*2+0.08*2*cos(0.1*pi*n-2*pi/3)+ 10.88*cos(0.25*pi*n+2*pi/3).</p>
+<h2 id="5">d</h2>
+<p>From the 41 length Hamming filter you see that you can see that the mainlobe has the largest amplification of the signal while all the side lobe have minimal amplification so around the center frequency of 0.25*pi the signals with frequency in the passband can pass with little distortion while the signals with frequencies not within the passband are heavily attenuated.</p>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2026b</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% 4.2
+close all;
+clear all;
+%% a
+% Magnitude and Phase response of 41 length Hamming filter.
+L = 41;
+wc = 0.25*pi;
+n = 0:L-1;
+h = (0.54-0.46*cos(2*pi*n/(L-1))).*cos(wc*(n-(L-1)/2));
+w = linspace(-pi, pi, 2000);
+H = h*exp(-1i*w.*n');
+figure(6);
+plot(w/(2*pi),abs(H));
+hold on;
+title('Magnitude Response of 41 Tap Hamming Filter');
+xlabel('Normalized Frequency (cycle/sample)');
+ylabel('Amplitude');
+hold off;
+figure(7);
+plot(w/(2*pi),angle(H)*180/pi);
+hold on;
+title('Phase Response of 41 Tap Hamming Filter');
+xlabel('Normalized Frequency (cycle/sample)');
+ylabel('Phase (Degree)');
+hold off;
+% Table of measurements for the 41 length Hamming Filter at select frequencies.
+w_int = [0,0.1,0.25,0.4,0.5,0.75]*pi;
+H_int = freqz(h,1,w_int);
+T = table(w_int(:),abs(H_int(:)),angle(H_int(:)),...
+    'VariableNames',{'Omega','Magnitude','Phase'});
+disp(T)
+%% b
+% There appears to be inverse proportionality of L to the
+% width of the hamming passband as well, where doubling length halves 
+% bandwidth.
+% Hamming filter magnitude plots for L = 21,41,81 with passband measurement centered about 0.25*pi.
+L_array = [21,41,81];
+for L = L_array
+    n = 0:L-1;
+    h = (0.54-0.46*cos(2*pi*n/(L-1))).*cos(wc*(n-(L-1)/2));
+    H = h*exp(-1i*w.*n');
+    figure;
+    mag = abs(H);
+    pos_w = w(w >= 0);
+    pos_mag = mag(w >= 0);
+    half_mag = 0.5*max(pos_mag);
+    bandwidth = find(pos_mag >= half_mag);
+    w1 = pos_w(bandwidth(1));   
+    w2 = pos_w(bandwidth(end));  
+    bw = w2 - w1;  
+    plot(w/(2*pi),mag);
+    hold on;
+    title(sprintf('Magnitude response, L = %d, BW = %.4f\\pi', L, bw/(2*pi)));
+    xlabel('Normalized Frequency (cycle/sample)');
+    ylabel('Amplitude');
+    plot(pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),'r');
+    plot(-pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),'r')
+    xline([w1, w2,-w1,-w2]/(2*pi),'kREPLACE_WITH_DASH_DASH');
+    yline(half_mag,'kREPLACE_WITH_DASH_DASH')
+    hold off
+end
+%% c
+% Given the signal x[n] = 2 + 2cos(0.1*pi*n+pi/3) + cos(0.25*pi*n-pi/3),
+% convolution imparts a magnitude and phase change on the signal at the 
+% corresponding frequency of the input. Thus by filtering the x[n] through
+% h[n] we get y[n] =H(0)*2+|H(0.1*pi)|*2cos(0.1*pi*n+pi/3+phase(H(0.1*pi)))
+% +|H(0.25*pi)|*cos(0.25*pi*n-pi/3+phase(H(0.25*pi))).
+% This gives y[n] = 0.08*2+0.08*2*cos(0.1*pi*n-2*pi/3)+
+% 10.88*cos(0.25*pi*n+2*pi/3).
+%% d
+% From the 41 length Hamming filter you see that you can see that the
+% mainlobe has the largest amplification of the signal while all the side
+% lobe have minimal amplification so around the center frequency of 0.25*pi
+% the signals with frequency in the passband can pass with little distortion while the
+% signals with frequencies not within the passband are heavily attenuated.
+##### SOURCE END #####
+-->
+</body>
+</html>
