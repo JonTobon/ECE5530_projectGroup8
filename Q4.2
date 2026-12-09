@@ -1,0 +1,75 @@
+%% 4.2
+close all;
+clear all;
+%% a
+% Magnitude and Phase response of 41 length Hamming filter.
+L = 41;
+wc = 0.25*pi;
+n = 0:L-1;
+h = (0.54-0.46*cos(2*pi*n/(L-1))).*cos(wc*(n-(L-1)/2));
+w = linspace(-pi, pi, 2000);
+H = h*exp(-1i*w.*n');
+figure(6);
+plot(w/(2*pi),abs(H));
+hold on;
+title('Magnitude Response of 41 Tap Hamming Filter');
+xlabel('Normalized Frequency (cycle/sample)');
+ylabel('Amplitude');
+hold off;
+figure(7);
+plot(w/(2*pi),angle(H)*180/pi);
+hold on;
+title('Phase Response of 41 Tap Hamming Filter');
+xlabel('Normalized Frequency (cycle/sample)');
+ylabel('Phase (Degree)');
+hold off;
+% Table of measurements for the 41 length Hamming Filter at select frequencies.
+w_int = [0,0.1,0.25,0.4,0.5,0.75]*pi;
+H_int = freqz(h,1,w_int);
+T = table(w_int(:),abs(H_int(:)),angle(H_int(:)),...
+    'VariableNames',{'Omega','Magnitude','Phase'});
+disp(T)
+%% b
+% There appears to be inverse proportionality of L to the
+% width of the hamming passband as well, where doubling length halves 
+% bandwidth.
+% Hamming filter magnitude plots for L = 21,41,81 with passband measurement centered about 0.25*pi.
+L_array = [21,41,81];
+for L = L_array
+    n = 0:L-1;
+    h = (0.54-0.46*cos(2*pi*n/(L-1))).*cos(wc*(n-(L-1)/2));
+    H = h*exp(-1i*w.*n');
+    figure;
+    mag = abs(H);
+    pos_w = w(w >= 0);
+    pos_mag = mag(w >= 0);
+    half_mag = 0.5*max(pos_mag);
+    bandwidth = find(pos_mag >= half_mag);
+    w1 = pos_w(bandwidth(1));   
+    w2 = pos_w(bandwidth(end));  
+    bw = w2 - w1;  
+    plot(w/(2*pi),mag);
+    hold on;
+    title(sprintf('Magnitude response, L = %d, BW = %.4f\\pi', L, bw/(2*pi)));
+    xlabel('Normalized Frequency (cycle/sample)');
+    ylabel('Amplitude');
+    plot(pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),'r');
+    plot(-pos_w(bandwidth)/(2*pi),pos_mag(bandwidth),'r')
+    xline([w1, w2,-w1,-w2]/(2*pi),'k--');
+    yline(half_mag,'k--')
+    hold off
+end
+%% c
+% Given the signal x[n] = 2 + 2cos(0.1*pi*n+pi/3) + cos(0.25*pi*n-pi/3),
+% convolution imparts a magnitude and phase change on the signal at the 
+% corresponding frequency of the input. Thus by filtering the x[n] through
+% h[n] we get y[n] =H(0)*2+|H(0.1*pi)|*2cos(0.1*pi*n+pi/3+phase(H(0.1*pi)))
+% +|H(0.25*pi)|*cos(0.25*pi*n-pi/3+phase(H(0.25*pi))).
+% This gives y[n] = 0.08*2+0.08*2*cos(0.1*pi*n-2*pi/3)+
+% 10.88*cos(0.25*pi*n+2*pi/3).
+%% d
+% From the 41 length Hamming filter you see that you can see that the
+% mainlobe has the largest amplification of the signal while all the side
+% lobe have minimal amplification so around the center frequency of 0.25*pi
+% the signals with frequency in the passband can pass with little distortion while the
+% signals with frequencies not within the passband are heavily attenuated.
