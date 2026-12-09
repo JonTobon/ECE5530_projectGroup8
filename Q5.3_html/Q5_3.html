@@ -1,0 +1,583 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   <!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      --><title>Q5_3</title><meta name="generator" content="MATLAB 9.14"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2026-12-09"><meta name="DC.source" content="Q5_3.m"><style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style></head><body><div class="content"><h2>Contents</h2><div><ul><li><a href="#1">5.3(a)</a></li><li><a href="#2">5.3(b)</a></li><li><a href="#3">5.3(c)</a></li><li><a href="#4">5.3(d)</a></li><li><a href="#5">5.3(e)</a></li><li><a href="#6">Peak Output Measurements</a></li></ul></div><h2 id="1">5.3(a)</h2><pre class="codeinput">clear;
+clc;
+close <span class="string">all</span>;
+
+<span class="comment">% Sampling frequency given</span>
+fs = 8000;
+
+<span class="comment">% Time vector from 0 to 0.85 seconds</span>
+t = 0:1/fs:0.85-1/fs;
+
+<span class="comment">% create empty signal with zeros</span>
+xx = zeros(size(t));
+
+<span class="comment">% First region 220 Hz from 0 to 0.25 seconds with given function</span>
+indx1 = (t &gt;= 0) &amp; (t &lt; 0.25);
+xx(indx1) = cos(2*pi*220*t(indx1));
+
+<span class="comment">% Second region 880 Hz from 0.30 to 0.55 seconds with given function</span>
+indx2 = (t &gt;= 0.30) &amp; (t &lt; 0.55);
+xx(indx2) = cos(2*pi*880*t(indx2));
+
+<span class="comment">% Third region 440 Hz + 1760 Hz from 0.60 to 0.85 seconds with given</span>
+<span class="comment">% function, also side note that this contains both 440 hz and 1760 hz at the</span>
+<span class="comment">% same time (you will see on the output plot that it shows both signals at</span>
+<span class="comment">% similar times but still different)</span>
+indx3 = (t &gt;= 0.60) &amp; (t &lt; 0.85);
+xx(indx3) = cos(2*pi*440*t(indx3)) + cos(2*pi*1760*t(indx3));
+
+<span class="comment">%plots</span>
+figure;
+plot(t,xx);
+grid <span class="string">on</span>;
+
+xlabel(<span class="string">'Time (seconds)'</span>);
+ylabel(<span class="string">'Amplitude'</span>);
+title(<span class="string">'Piano Octave Decoding Test Signal'</span>);
+</pre><img vspace="5" hspace="5" src="Q5_3_01.png" alt=""> <h2 id="2">5.3(b)</h2><pre class="codeinput">keys = [16 28 40 52 64];
+
+fL = 440*2.^((keys-49)/12);
+fH = 440*2.^((keys+12-49)/12);
+
+wL = 2*pi*fL/fs;
+wH = 2*pi*fH/fs;
+
+wc = (wL+wH)/2;
+
+L = [225 113 56 28 14];
+
+h = cell(1,5);
+y = cell(1,5);
+
+w = 0:pi/10000:pi;
+
+<span class="keyword">for</span> k = 1:5
+
+    n = 0:L(k)-1;
+
+    <span class="comment">% Generate unscaled Hamming bandpass filter mult. by cos filter to</span>
+    <span class="comment">% center the freq.</span>
+    h0 = (0.54 - 0.46*cos(2*pi*n/(L(k)-1))) .* cos(wc(k)*(n-(L(k)-1)/2));
+
+    <span class="comment">% unscaled frequency response</span>
+    H0 = exp(-1j*(w(:)*n))*h0(:);
+
+    <span class="comment">% scaling constant</span>
+    beta = 1/max(abs(H0));
+
+    <span class="comment">% Scaleing filter coefficients</span>
+    h{k} = beta*h0;
+
+    <span class="comment">% Now filter the input signal</span>
+    y{k} = conv(xx,h{k},<span class="string">'same'</span>);
+
+    fprintf(<span class="string">'Octave %d filtered. L = %d, beta = %.6f\n'</span>, k+1,L(k),beta);
+
+<span class="keyword">end</span>
+</pre><pre class="codeoutput">Octave 2 filtered. L = 225, beta = 0.016638
+Octave 3 filtered. L = 113, beta = 0.033252
+Octave 4 filtered. L = 56, beta = 0.067644
+Octave 5 filtered. L = 28, beta = 0.137517
+Octave 6 filtered. L = 14, beta = 0.284951
+</pre><h2 id="3">5.3(c)</h2><pre class="codeinput"><span class="comment">% more plots</span>
+figure;
+
+<span class="keyword">for</span> k = 1:5
+
+    subplot(5,1,k);
+
+    plot(t,y{k});
+    grid <span class="string">on</span>;
+
+    ylabel(<span class="string">'Amplitude'</span>);
+    title([<span class="string">'Octave '</span>,num2str(k+1),<span class="string">' Output'</span>]);
+
+<span class="keyword">end</span>
+
+xlabel(<span class="string">'Time (seconds)'</span>);
+sgtitle(<span class="string">'Outputs of the Five Piano Bandpass Filters'</span>);
+</pre><img vspace="5" hspace="5" src="Q5_3_02.png" alt=""> <h2 id="4">5.3(d)</h2><pre class="codeinput"><span class="comment">% Input frequencies in Hz (i added 110 on my own for my own iterest</span>
+<span class="comment">% to see what happens)</span>
+test_freq = [110 220 880 440 1760];
+
+<span class="comment">% Corresponding octave numbers, also added octive 2 as a posible outcome</span>
+test_octave = [2 3 4 5 6];
+
+fprintf(<span class="string">'\nFrequency Response at Input Frequencies\n'</span>);
+
+<span class="keyword">for</span> q = 1:length(test_freq)
+
+    w0 = 2*pi*test_freq(q)/fs;
+    fprintf(<span class="string">'\nInput Frequency: %d Hz (Octave %d)\n'</span>, test_freq(q),test_octave(q));
+
+    <span class="keyword">for</span> k = 1:5
+
+        n = 0:L(k)-1;
+
+        <span class="comment">% Evaluating frequency response at input frequency</span>
+        Htone = sum(h{k}.*exp(-1j*w0*n));
+
+        mag = abs(Htone);
+        phase = angle(Htone);
+
+        fprintf(<span class="string">'Octave %d: Magnitude = %.4f, Phase = %.4f rad\n'</span>, k+1,mag,phase);
+
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+<span class="comment">% The frequency responses were evaluated at the frequencies contained in the input signal.</span>
+<span class="comment">% The 220 Hz signal belongs to octave 3, the 880 Hz signal belongs to octave 5, and the 440 Hz and 1760 Hz</span>
+<span class="comment">% signals belong to octaves 4 and 6, respectively.</span>
+<span class="comment">% The corresponding bandpass filters should produce the strongest magnitude responses at these frequencies.</span>
+<span class="comment">% The phase responses show the phase shifts introduced by each FIR filter, which include the delay associated</span>
+<span class="comment">% with the filter length.</span>
+
+
+<span class="comment">% Determining which filter has the strongest response</span>
+fprintf(<span class="string">'\nExpected Octave Detection:\n'</span>);
+
+<span class="keyword">for</span> q = 1:length(test_freq)
+
+    w0 = 2*pi*test_freq(q)/fs;
+    mag_values = zeros(1,5);
+
+    <span class="keyword">for</span> k = 1:5
+
+        n = 0:L(k)-1;
+
+        Htone = sum(h{k}.*exp(-1j*w0*n));
+        mag_values(k) = abs(Htone);
+
+    <span class="keyword">end</span>
+
+    [~,best_filter] = max(mag_values);
+    fprintf(<span class="string">'%d Hz Strongest response = Octave %d\n'</span>,test_freq(q),best_filter+1);
+
+<span class="keyword">end</span>
+</pre><pre class="codeoutput">
+Frequency Response at Input Frequencies
+
+Input Frequency: 110 Hz (Octave 2)
+Octave 2: Magnitude = 0.9184, Phase = 2.8903 rad
+Octave 3: Magnitude = 0.2811, Phase = 1.4451 rad
+Octave 4: Magnitude = 0.0008, Phase = -2.3758 rad
+Octave 5: Magnitude = 0.0085, Phase = 1.9753 rad
+Octave 6: Magnitude = 0.0098, Phase = 2.5800 rad
+
+Input Frequency: 220 Hz (Octave 3)
+Octave 2: Magnitude = 0.0056, Phase = 2.6389 rad
+Octave 3: Magnitude = 0.9187, Phase = 2.8903 rad
+Octave 4: Magnitude = 0.2942, Phase = 1.5315 rad
+Octave 5: Magnitude = 0.0068, Phase = -2.3326 rad
+Octave 6: Magnitude = 0.0086, Phase = 2.0185 rad
+
+Input Frequency: 880 Hz (Octave 4)
+Octave 2: Magnitude = 0.0018, Phase = 1.1310 rad
+Octave 3: Magnitude = 0.0060, Phase = 2.1363 rad
+Octave 4: Magnitude = 0.0053, Phase = 2.9845 rad
+Octave 5: Magnitude = 0.9229, Phase = -3.0473 rad
+Octave 6: Magnitude = 0.3352, Phase = 1.7907 rad
+
+Input Frequency: 440 Hz (Octave 5)
+Octave 2: Magnitude = 0.0056, Phase = 2.1363 rad
+Octave 3: Magnitude = 0.0064, Phase = 2.6389 rad
+Octave 4: Magnitude = 0.9205, Phase = 3.0631 rad
+Octave 5: Magnitude = 0.3072, Phase = 1.6179 rad
+Octave 6: Magnitude = 0.0189, Phase = -2.2462 rad
+
+Input Frequency: 1760 Hz (Octave 6)
+Octave 2: Magnitude = 0.0015, Phase = 2.2619 rad
+Octave 3: Magnitude = 0.0011, Phase = 1.1310 rad
+Octave 4: Magnitude = 0.0056, Phase = 2.8274 rad
+Octave 5: Magnitude = 0.0060, Phase = -2.9531 rad
+Octave 6: Magnitude = 0.9279, Phase = -2.7018 rad
+
+Expected Octave Detection:
+110 Hz Strongest response = Octave 2
+220 Hz Strongest response = Octave 3
+880 Hz Strongest response = Octave 5
+440 Hz Strongest response = Octave 4
+1760 Hz Strongest response = Octave 6
+</pre><h2 id="5">5.3(e)</h2><pre class="codeinput">fs = 8000;
+
+<span class="comment">% Using the transient equation to calculate approximate transient durations.</span>
+Ttransient = (L-1)/fs;
+
+fprintf(<span class="string">'\nTransient Durations:\n'</span>);
+
+<span class="keyword">for</span> k = 1:5
+    fprintf(<span class="string">'Octave %d: %.6f seconds\n'</span>,k+1,Ttransient(k));
+<span class="keyword">end</span>
+
+<span class="comment">% Ploting around all four signal transitions</span>
+transition_times = [0.25 0.30 0.55 0.60];
+
+<span class="keyword">for</span> q = 1:length(transition_times)
+
+    figure;
+
+    <span class="keyword">for</span> k = 1:5
+
+        subplot(5,1,k);
+        plot(t,y{k});
+        grid <span class="string">on</span>;
+        xlim([transition_times(q)-0.03 transition_times(q)+0.03]);
+        ylabel(<span class="string">'Amplitude'</span>);
+        title([<span class="string">'Octave '</span>,num2str(k+1)]);
+
+    <span class="keyword">end</span>
+
+    xlabel(<span class="string">'Time (seconds)'</span>);
+    sgtitle([<span class="string">'Transient Near '</span>,num2str(transition_times(q)), <span class="string">' Seconds'</span>]);
+
+<span class="keyword">end</span>
+
+<span class="comment">%The transient response occurs when the input signal changes and the FIR filter takes time to reach its</span>
+<span class="comment">% steady-state response. The approximate transient duration is</span>
+<span class="comment">% determined by the filter length -1 divided by the sampling frequency.</span>
+<span class="comment">%The transient duration is different for each filter because each filter</span>
+<span class="comment">% has a different number of coefficients. Longer filters have longer transient responses,</span>
+<span class="comment">% while shorter filters settle more quickly.Therefore, the octave 2 filter has the longest</span>
+<span class="comment">% transient response, while the octave 6 filter has the shortest transient response.</span>
+</pre><pre class="codeoutput">
+Transient Durations:
+Octave 2: 0.028000 seconds
+Octave 3: 0.014000 seconds
+Octave 4: 0.006875 seconds
+Octave 5: 0.003375 seconds
+Octave 6: 0.001625 seconds
+</pre><img vspace="5" hspace="5" src="Q5_3_03.png" alt=""> <img vspace="5" hspace="5" src="Q5_3_04.png" alt=""> <img vspace="5" hspace="5" src="Q5_3_05.png" alt=""> <img vspace="5" hspace="5" src="Q5_3_06.png" alt=""> <h2 id="6">Peak Output Measurements</h2><pre class="codeinput">regions = [0.05 0.20; 0.35 0.50; 0.65 0.80];
+
+fprintf(<span class="string">'\nPeak Output Measurements:\n'</span>);
+
+<span class="keyword">for</span> r = 1:3
+
+    fprintf(<span class="string">'\nTime Region %.2f to %.2f seconds\n'</span>,regions(r,1),regions(r,2));
+    idx = (t &gt;= regions(r,1)) &amp; (t &lt;= regions(r,2));
+
+    <span class="keyword">for</span> k = 1:5
+        peak_value = max(abs(y{k}(idx)));
+        fprintf(<span class="string">'Octave %d: Peak = %.4f\n'</span>,k+1,peak_value);
+    <span class="keyword">end</span>
+
+<span class="keyword">end</span>
+</pre><pre class="codeoutput">
+Peak Output Measurements:
+
+Time Region 0.05 to 0.20 seconds
+Octave 2: Peak = 0.0056
+Octave 3: Peak = 0.9187
+Octave 4: Peak = 0.2942
+Octave 5: Peak = 0.0068
+Octave 6: Peak = 0.0086
+
+Time Region 0.35 to 0.50 seconds
+Octave 2: Peak = 0.0018
+Octave 3: Peak = 0.0060
+Octave 4: Peak = 0.0053
+Octave 5: Peak = 0.9225
+Octave 6: Peak = 0.3350
+
+Time Region 0.65 to 0.80 seconds
+Octave 2: Peak = 0.0071
+Octave 3: Peak = 0.0075
+Octave 4: Peak = 0.9260
+Octave 5: Peak = 0.3132
+Octave 6: Peak = 0.9450
+</pre><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2023a</a><br></p></div><!--
+##### SOURCE BEGIN #####
+%% 5.3(a)
+
+clear;
+clc;
+close all;
+
+% Sampling frequency given
+fs = 8000;
+
+% Time vector from 0 to 0.85 seconds
+t = 0:1/fs:0.85-1/fs;
+
+% create empty signal with zeros
+xx = zeros(size(t));
+
+% First region 220 Hz from 0 to 0.25 seconds with given function
+indx1 = (t >= 0) & (t < 0.25);
+xx(indx1) = cos(2*pi*220*t(indx1));
+
+% Second region 880 Hz from 0.30 to 0.55 seconds with given function 
+indx2 = (t >= 0.30) & (t < 0.55);
+xx(indx2) = cos(2*pi*880*t(indx2));
+
+% Third region 440 Hz + 1760 Hz from 0.60 to 0.85 seconds with given
+% function, also side note that this contains both 440 hz and 1760 hz at the
+% same time (you will see on the output plot that it shows both signals at
+% similar times but still different)
+indx3 = (t >= 0.60) & (t < 0.85);
+xx(indx3) = cos(2*pi*440*t(indx3)) + cos(2*pi*1760*t(indx3));
+
+%plots
+figure;
+plot(t,xx);
+grid on;
+
+xlabel('Time (seconds)');
+ylabel('Amplitude');
+title('Piano Octave Decoding Test Signal');
+
+%% 5.3(b)
+
+keys = [16 28 40 52 64];
+
+fL = 440*2.^((keys-49)/12);
+fH = 440*2.^((keys+12-49)/12);
+
+wL = 2*pi*fL/fs;
+wH = 2*pi*fH/fs;
+
+wc = (wL+wH)/2;
+
+L = [225 113 56 28 14];
+
+h = cell(1,5);
+y = cell(1,5);
+
+w = 0:pi/10000:pi;
+
+for k = 1:5
+
+    n = 0:L(k)-1;
+
+    % Generate unscaled Hamming bandpass filter mult. by cos filter to
+    % center the freq.
+    h0 = (0.54 - 0.46*cos(2*pi*n/(L(k)-1))) .* cos(wc(k)*(n-(L(k)-1)/2));
+
+    % unscaled frequency response
+    H0 = exp(-1j*(w(:)*n))*h0(:);
+
+    % scaling constant
+    beta = 1/max(abs(H0));
+
+    % Scaleing filter coefficients
+    h{k} = beta*h0;
+
+    % Now filter the input signal
+    y{k} = conv(xx,h{k},'same');
+
+    fprintf('Octave %d filtered. L = %d, beta = %.6f\n', k+1,L(k),beta);
+
+end
+
+%% 5.3(c)
+
+% more plots
+figure;
+
+for k = 1:5
+
+    subplot(5,1,k);
+
+    plot(t,y{k});
+    grid on;
+
+    ylabel('Amplitude');
+    title(['Octave ',num2str(k+1),' Output']);
+
+end
+
+xlabel('Time (seconds)');
+sgtitle('Outputs of the Five Piano Bandpass Filters');
+
+%% 5.3(d)
+
+% Input frequencies in Hz (i added 110 on my own for my own iterest
+% to see what happens)
+test_freq = [110 220 880 440 1760];
+
+% Corresponding octave numbers, also added octive 2 as a posible outcome
+test_octave = [2 3 4 5 6];
+
+fprintf('\nFrequency Response at Input Frequencies\n');
+
+for q = 1:length(test_freq)
+
+    w0 = 2*pi*test_freq(q)/fs;
+    fprintf('\nInput Frequency: %d Hz (Octave %d)\n', test_freq(q),test_octave(q));
+
+    for k = 1:5
+
+        n = 0:L(k)-1;
+
+        % Evaluating frequency response at input frequency
+        Htone = sum(h{k}.*exp(-1j*w0*n));
+
+        mag = abs(Htone);
+        phase = angle(Htone);
+
+        fprintf('Octave %d: Magnitude = %.4f, Phase = %.4f rad\n', k+1,mag,phase);
+
+    end
+end
+% The frequency responses were evaluated at the frequencies contained in the input signal. 
+% The 220 Hz signal belongs to octave 3, the 880 Hz signal belongs to octave 5, and the 440 Hz and 1760 Hz 
+% signals belong to octaves 4 and 6, respectively. 
+% The corresponding bandpass filters should produce the strongest magnitude responses at these frequencies.
+% The phase responses show the phase shifts introduced by each FIR filter, which include the delay associated 
+% with the filter length.
+
+
+% Determining which filter has the strongest response
+fprintf('\nExpected Octave Detection:\n');
+
+for q = 1:length(test_freq)
+
+    w0 = 2*pi*test_freq(q)/fs;
+    mag_values = zeros(1,5);
+
+    for k = 1:5
+
+        n = 0:L(k)-1;
+
+        Htone = sum(h{k}.*exp(-1j*w0*n));
+        mag_values(k) = abs(Htone);
+
+    end
+
+    [~,best_filter] = max(mag_values);
+    fprintf('%d Hz Strongest response = Octave %d\n',test_freq(q),best_filter+1);
+
+end
+
+
+%% 5.3(e)
+
+fs = 8000;
+
+% Using the transient equation to calculate approximate transient durations. 
+Ttransient = (L-1)/fs;
+
+fprintf('\nTransient Durations:\n');
+
+for k = 1:5
+    fprintf('Octave %d: %.6f seconds\n',k+1,Ttransient(k));
+end
+
+% Ploting around all four signal transitions
+transition_times = [0.25 0.30 0.55 0.60];
+
+for q = 1:length(transition_times)
+
+    figure;
+
+    for k = 1:5
+
+        subplot(5,1,k);
+        plot(t,y{k});
+        grid on;
+        xlim([transition_times(q)-0.03 transition_times(q)+0.03]);
+        ylabel('Amplitude');
+        title(['Octave ',num2str(k+1)]);
+
+    end
+
+    xlabel('Time (seconds)');
+    sgtitle(['Transient Near ',num2str(transition_times(q)), ' Seconds']);
+
+end
+
+%The transient response occurs when the input signal changes and the FIR filter takes time to reach its
+% steady-state response. The approximate transient duration is
+% determined by the filter length -1 divided by the sampling frequency.
+%The transient duration is different for each filter because each filter
+% has a different number of coefficients. Longer filters have longer transient responses,
+% while shorter filters settle more quickly.Therefore, the octave 2 filter has the longest
+% transient response, while the octave 6 filter has the shortest transient response.
+
+
+%% Peak Output Measurements
+
+regions = [0.05 0.20; 0.35 0.50; 0.65 0.80];
+
+fprintf('\nPeak Output Measurements:\n');
+
+for r = 1:3
+
+    fprintf('\nTime Region %.2f to %.2f seconds\n',regions(r,1),regions(r,2));
+    idx = (t >= regions(r,1)) & (t <= regions(r,2));
+
+    for k = 1:5
+        peak_value = max(abs(y{k}(idx)));
+        fprintf('Octave %d: Peak = %.4f\n',k+1,peak_value);
+    end
+    
+end
+##### SOURCE END #####
+--></body></html>
